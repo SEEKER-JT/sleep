@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>睡眠の教科書 | 最高の睡眠のためのルーティーン</title>
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#5E88A6',
+                        brandDark: '#3A5A70',
+                    },
+                    fontFamily: {
+                        sans: ['"Helvetica Neue"', 'Arial', '"Hiragino Kaku Gothic ProN"', '"Hiragino Sans"', 'Meiryo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons (CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        /* スクロールアニメーション用のカスタムCSS */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* グラスモーフィズムエフェクト */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 30px rgba(148, 163, 184, 0.2);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            box-shadow: 0 20px 40px rgba(148, 163, 184, 0.3);
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="bg-[#F5F7FA] text-slate-800 font-sans selection:bg-brand selection:text-white antialiased">
+
+    <!-- ヒーローセクション -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden px-4">
+        <!-- 背景のぼかし円 -->
+        <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-brand/10 blur-[100px]"></div>
+            <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-brand/5 blur-[120px]"></div>
+        </div>
+        
+        <div class="z-10 max-w-4xl mx-auto text-center mt-[-10vh]">
+            <div class="fade-in">
+                <div class="inline-flex items-center justify-center p-4 bg-white rounded-2xl shadow-sm mb-6 text-brand">
+                    <i data-lucide="moon" stroke-width="1.5" class="w-8 h-8"></i>
+                </div>
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 mb-6 leading-tight">
+                    睡眠を制するものは<br />
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand to-brandDark">
+                        人生を制する。
+                    </span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed mb-12">
+                    運動不足や食事の乱れよりも、睡眠不足は寿命に強く影響します。<br class="hidden md:block"/>
+                    その負の影響は「喫煙」に次ぐほど。健康で最も大切な習慣を、今日から見直しましょう。
+                </p>
+            </div>
+            
+            <div class="fade-in" data-delay="500">
+                <a href="#risks" class="inline-flex flex-col items-center text-slate-400 hover:text-brand transition-colors mt-8">
+                    <span class="text-sm font-medium mb-2 uppercase tracking-widest">Scroll to explore</span>
+                    <i data-lucide="chevron-down" class="animate-bounce w-6 h-6"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. リスクセクション -->
+    <section id="risks" class="py-24 px-4 md:px-8 max-w-6xl mx-auto">
+        <div class="text-center mb-16 fade-in">
+            <h2 class="text-sm font-bold text-brand tracking-widest uppercase mb-2">01. Risks</h2>
+            <h3 class="text-3xl md:text-4xl font-bold text-slate-900">睡眠不足がもたらす深刻なダメージ</h3>
+            <p class="mt-4 text-slate-600">最低でも7時間の睡眠を確保しないと、脳と身体に多大な負荷がかかります。</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- カード 1 -->
+            <div class="glass-card rounded-3xl p-8 text-center group fade-in" data-delay="100">
+                <div class="mx-auto w-12 h-12 bg-slate-50 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand group-hover:text-white transition-colors text-brand">
+                    <i data-lucide="shield-alert" class="w-6 h-6"></i>
+                </div>
+                <h4 class="text-lg font-bold text-slate-800 mb-2">死亡率</h4>
+                <div class="text-3xl font-black text-brand mb-3">+12%</div>
+                <p class="text-sm text-slate-600 leading-relaxed">6時間未満の人は、7時間睡眠の人と比較して全死亡リスクが上昇。</p>
+            </div>
+
+            <!-- カード 2 -->
+            <div class="glass-card rounded-3xl p-8 text-center group fade-in" data-delay="200">
+                <div class="mx-auto w-12 h-12 bg-slate-50 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand group-hover:text-white transition-colors text-brand">
+                    <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+                </div>
+                <h4 class="text-lg font-bold text-slate-800 mb-2">心血管疾患</h4>
+                <div class="text-3xl font-black text-brand mb-3">+48%</div>
+                <p class="text-sm text-slate-600 leading-relaxed">心筋梗塞や脳卒中のリスクが大幅に高まります。</p>
+            </div>
+
+            <!-- カード 3 -->
+            <div class="glass-card rounded-3xl p-8 text-center group fade-in" data-delay="300">
+                <div class="mx-auto w-12 h-12 bg-slate-50 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand group-hover:text-white transition-colors text-brand">
+                    <i data-lucide="activity" class="w-6 h-6"></i>
+                </div>
+                <h4 class="text-lg font-bold text-slate-800 mb-2">糖尿病</h4>
+                <div class="text-3xl font-black text-brand mb-3">25%低下</div>
+                <p class="text-sm text-slate-600 leading-relaxed">たった2日間の4時間睡眠でインスリン感受性が低下し予備軍に。</p>
+            </div>
+
+            <!-- カード 4 -->
+            <div class="glass-card rounded-3xl p-8 text-center group fade-in" data-delay="400">
+                <div class="mx-auto w-12 h-12 bg-slate-50 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand group-hover:text-white transition-colors text-brand">
+                    <i data-lucide="brain" class="w-6 h-6"></i>
+                </div>
+                <h4 class="text-lg font-bold text-slate-800 mb-2">認知症</h4>
+                <div class="text-3xl font-black text-brand mb-3">+30%</div>
+                <p class="text-sm text-slate-600 leading-relaxed">将来のアルツハイマー病などの発症リスクが上昇します。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. 栄養と運動セクション -->
+    <section class="py-24 px-4 md:px-8 bg-white/50 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-sm font-bold text-brand tracking-widest uppercase mb-2">02. Nutrition & Exercise</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-slate-900">「いつ」摂るか、「いつ」動くか</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- 栄養 -->
+                <div class="space-y-8 fade-in">
+                    <div class="flex items-center space-x-4 mb-8">
+                        <div class="w-12 h-12 rounded-2xl bg-brand/10 flex items-center justify-center text-brand">
+                            <i data-lucide="coffee" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold text-slate-900">栄養のコントロール</h4>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="p-6 bg-emerald-50/50 rounded-2xl border border-emerald-100">
+                            <h5 class="flex items-center font-bold text-emerald-800 mb-2">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 mr-2"></i> 摂るべきもの
+                            </h5>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li><strong class="text-slate-900">朝のタンパク質:</strong> メラトニンの原料。合成に10-15時間必要。</li>
+                                <li><strong class="text-slate-900">夜のマグネシウム・グリシン:</strong> 筋肉を弛緩させ、深部体温を下げます。</li>
+                            </ul>
+                        </div>
+                        <div class="p-6 bg-rose-50/50 rounded-2xl border border-rose-100">
+                            <h5 class="flex items-center font-bold text-rose-800 mb-2">
+                                <i data-lucide="x-circle" class="w-5 h-5 mr-2"></i> 控えるべきもの
+                            </h5>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li><strong class="text-slate-900">カフェイン:</strong> 脳に12時間残留。昼食後からNG。</li>
+                                <li><strong class="text-slate-900">アルコール:</strong> 睡眠の質を40%低下させ、脳の洗浄を妨害。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-slate-900 text-white rounded-2xl flex items-center justify-between">
+                        <span class="font-bold">就寝3時間前ルール</span>
+                        <span class="text-xs sm:text-sm text-slate-300">消化の熱産生を防ぐため早めに終える</span>
+                    </div>
+                </div>
+
+                <!-- 運動 -->
+                <div class="space-y-8 fade-in" data-delay="200">
+                    <div class="flex items-center space-x-4 mb-8">
+                        <div class="w-12 h-12 rounded-2xl bg-brand/10 flex items-center justify-center text-brand">
+                            <i data-lucide="activity" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold text-slate-900">運動のタイミング</h4>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex p-5 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                            <div class="w-16 h-16 shrink-0 bg-slate-50 rounded-xl flex flex-col items-center justify-center text-brand mr-4">
+                                <i data-lucide="clock" class="w-5 h-5 mb-1"></i>
+                                <span class="text-xs font-bold">朝</span>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-slate-900">有酸素運動</h5>
+                                <p class="text-sm text-slate-600 mt-1">早歩き・ジョギングで深い睡眠（徐波睡眠）が増加。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex p-5 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                            <div class="w-16 h-16 shrink-0 bg-slate-50 rounded-xl flex flex-col items-center justify-center text-brand mr-4">
+                                <i data-lucide="clock" class="w-5 h-5 mb-1"></i>
+                                <span class="text-xs font-bold">夕方</span>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-slate-900">筋トレ</h5>
+                                <p class="text-sm text-slate-600 mt-1">就寝3-6時間前。中途覚醒を減らす効果が絶大。</p>
+                            </div>
+                        </div>
+
+                        <div class="flex p-5 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                            <div class="w-16 h-16 shrink-0 bg-slate-50 rounded-xl flex flex-col items-center justify-center text-brand mr-4">
+                                <i data-lucide="clock" class="w-5 h-5 mb-1"></i>
+                                <span class="text-xs font-bold">夜</span>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-slate-900">ピラティス</h5>
+                                <p class="text-sm text-slate-600 mt-1">寝る直前。入眠時間の短縮と脳の過活動を抑制。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. クールダウンセクション -->
+    <section class="py-24 px-4 md:px-8 max-w-6xl mx-auto">
+        <div class="text-center mb-16 fade-in">
+            <h2 class="text-sm font-bold text-brand tracking-widest uppercase mb-2">03. Cool Down</h2>
+            <h3 class="text-3xl md:text-4xl font-bold text-slate-900">睡眠の質を決める「3つのクールダウン」</h3>
+            <p class="mt-4 text-slate-600">深部体温、筋肉の緊張、そして脳の温度を下げることで最高の入眠へ導きます。</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- 内臓 -->
+            <div class="glass-card rounded-3xl p-8 fade-in" data-delay="100">
+                <div class="w-12 h-12 bg-brand text-white rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-brand/30">
+                    <i data-lucide="thermometer" class="w-6 h-6"></i>
+                </div>
+                <h4 class="text-xl font-bold mb-4">1. 内臓のクールダウン</h4>
+                <div class="space-y-4 text-sm text-slate-600">
+                    <div class="pb-4 border-b border-slate-200">
+                        <strong class="text-slate-900 block mb-1">90分前に40℃の入浴を15分</strong>
+                        深部体温を一時的に上げ、90分かけて下がるタイミングで強い眠気を誘発します。
+                    </div>
+                    <div>
+                        <strong class="text-slate-900 block mb-1">シャワーなら首・手首・足首</strong>
+                        太い血管を中心に温め、入浴後に常温の水を1杯飲み放熱を助けます。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 筋肉 -->
+            <div class="glass-card rounded-3xl p-8 fade-in" data-delay="200">
+                <div class="w-12 h-12 bg-brand text-white rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-brand/30">
+                    <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+                </div>
+                <h4 class="text-xl font-bold mb-4">2. 筋肉のクールダウン</h4>
+                <div class="space-y-4 text-sm text-slate-600">
+                    <div class="pb-4 border-b border-slate-200">
+                        <strong class="text-slate-900 block mb-1">漸進的筋弛緩法</strong>
+                        一部位に力を入れ、ゆっくり抜く。身体が地面に沈む感覚を味わいます。
+                    </div>
+                    <div>
+                        <strong class="text-slate-900 block mb-1">深い呼吸法</strong>
+                        20秒かけて吐き、10秒で吸う。副交感神経を優位にし、筋肉の緊張を解きます。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 脳 -->
+            <div class="glass-card rounded-3xl p-8 fade-in" data-delay="300">
+                <div class="w-12 h-12 bg-brand text-white rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-brand/30">
+                    <i data-lucide="brain" class="w-6 h-6"></i>
+                </div>
+                <h4 class="text-xl font-bold mb-4">3. 脳のクールダウン</h4>
+                <div class="space-y-4 text-sm text-slate-600">
+                    <div class="pb-4 border-b border-slate-200">
+                        <strong class="text-slate-900 block mb-1">寝る1-2時間前はスマホNG</strong>
+                        交感神経が優位になり、メラトニンの分泌が最大85%抑制されます。
+                    </div>
+                    <div>
+                        <strong class="text-slate-900 block mb-1">室温20℃ / 湿度50%</strong>
+                        脳の洗浄システムを活性化させるため、涼しい環境と電球色（暗め）の照明を保ちます。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. その他テクニック -->
+    <section class="py-24 px-4 md:px-8 bg-slate-900 text-white rounded-t-[3rem] mt-12 overflow-hidden relative">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-0 right-0 w-[50%] h-[50%] bg-brandDark/20 blur-[100px] rounded-full"></div>
+        </div>
+        
+        <div class="max-w-4xl mx-auto relative z-10">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-sm font-bold text-brand tracking-widest uppercase mb-2">04. Hacks</h2>
+                <h3 class="text-3xl md:text-4xl font-bold">環境と習慣の微調整</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <!-- ハック項目 -->
+                <div class="flex items-start space-x-4 p-6 bg-white/5 rounded-2xl hover:bg-white/10 transition-colors fade-in" data-delay="50">
+                    <i data-lucide="book-open" class="text-brand shrink-0 mt-1 w-6 h-6"></i>
+                    <div>
+                        <h4 class="font-bold text-lg mb-1">6分の読書</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">ポジティブな内容の短時間の読書は、ストレスを68%減少させます。</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start space-x-4 p-6 bg-white/5 rounded-2xl hover:bg-white/10 transition-colors fade-in" data-delay="100">
+                    <i data-lucide="clock" class="text-brand shrink-0 mt-1 w-6 h-6"></i>
+                    <div>
+                        <h4 class="font-bold text-lg mb-1">睡眠時間の固定</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">毎日±60分以内に就寝・起床時間を固定。寿命への好影響が大きいです。</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start space-x-4 p-6 bg-white/5 rounded-2xl hover:bg-white/10 transition-colors fade-in" data-delay="150">
+                    <i data-lucide="activity" class="text-brand shrink-0 mt-1 w-6 h-6"></i>
+                    <div>
+                        <h4 class="font-bold text-lg mb-1">靴下で足を温める</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">足の血管を拡張させ放熱を促す。締め付けのないルーズなものを。</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start space-x-4 p-6 bg-white/5 rounded-2xl hover:bg-white/10 transition-colors fade-in" data-delay="200">
+                    <i data-lucide="shield-alert" class="text-brand shrink-0 mt-1 w-6 h-6"></i>
+                    <div>
+                        <h4 class="font-bold text-lg mb-1">加重ブランケット</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">体重の約10%の重さが不眠症を軽減し、安心感を与えます。</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start space-x-4 p-6 bg-white/5 rounded-2xl hover:bg-white/10 transition-colors fade-in" data-delay="250">
+                    <i data-lucide="smartphone" class="text-brand shrink-0 mt-1 w-6 h-6"></i>
+                    <div>
+                        <h4 class="font-bold text-lg mb-1">消音の徹底</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">ささやき声(33dB)でも脳は反応します。静かな環境作りを。</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start space-x-4 p-6 bg-white/5 rounded-2xl hover:bg-white/10 transition-colors fade-in" data-delay="300">
+                    <i data-lucide="moon" class="text-brand shrink-0 mt-1 w-6 h-6"></i>
+                    <div>
+                        <h4 class="font-bold text-lg mb-1">最適な枕の高さ</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">仰向けなら3-5cm、横向きなら4-6cm。気道の確保が重要です。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- フッター -->
+    <footer class="bg-slate-950 text-slate-500 py-12 text-center text-sm">
+        <p class="mb-2">「睡眠の教科書」より要約</p>
+        <p>&copy; 2026 Sleep Optimization Guide. All rights reserved.</p>
+    </footer>
+
+    <!-- スクリプト: アイコンの描画とスクロールアニメーション -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Lucideアイコンの初期化
+            lucide.createIcons();
+
+            // 2. Intersection Observerを利用したスクロール時のフェードインアニメーション
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        const delay = el.getAttribute('data-delay') || 0;
+                        
+                        setTimeout(() => {
+                            el.classList.add('visible');
+                        }, delay);
+                        
+                        // 一度表示されたら監視を解除
+                        observer.unobserve(el);
+                    }
+                });
+            }, observerOptions);
+
+            // .fade-in クラスを持つすべての要素を監視
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
